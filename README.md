@@ -9,7 +9,7 @@
 
 <p align="center">
 <b>Official DiscoLike skills for coding agents</b><br>
-The GTM search engine for the business web, one workflow for Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf, Grok, and agents that honor <code>AGENTS.md</code>.
+The GTM search engine for the business web, one workflow for ChatGPT, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf, Grok, and agents that honor <code>AGENTS.md</code>.
 </p>
 
 <p align="center">
@@ -63,6 +63,7 @@ Clone this repository into the project or install it as a plugin where the clien
 | Client         | Included integration                                            | How it activates                                                                                                                          |
 | -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude Code    | `.claude-plugin/` plus `.claude/CLAUDE.md`                      | Install from the Claude marketplace, or open the repo as a project.                                                                       |
+| ChatGPT        | OpenAI plugin directory listing                                 | Connect [DiscoLike in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac32b8bcb108191a4dfbc0180f6573e) and sign in; it bundles these skills with the MCP server. |
 | Codex          | `.codex-plugin/plugin.json` plus `AGENTS.md`                    | Install the plugin from a marketplace that contains this repo, or open the repo; `AGENTS.md` routes matching work through the core skill. |
 | Cursor         | `.cursor-plugin/plugin.json` plus `.cursor/rules/discolike.mdc` | Install from the Cursor Marketplace, or open or copy the repository rule into a Cursor project.                                           |
 | Gemini CLI     | `gemini-extension.json` plus `GEMINI.md`                        | `gemini extensions install https://github.com/Discolike/discolike-skills`, or open the repo or copy the file into a project.              |
