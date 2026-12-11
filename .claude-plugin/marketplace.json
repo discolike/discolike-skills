@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "discolike",
-  "description": "DiscoLike skills for coding agents: company discovery, enrichment, and contacts across 80M+ business websites.",
+  "description": "DiscoLike skills for coding agents: company discovery, enrichment, and contacts across 94M+ business websites.",
   "owner": {
     "name": "DiscoLike",
     "url": "https://discolike.com"

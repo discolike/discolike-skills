@@ -34,7 +34,7 @@ The GTM search engine for the business web, one workflow for Claude Code, Codex,
   <sub><a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4">▶ Watch the 35-second demo</a></sub>
 </p>
 
-DiscoLike is a search engine over **80M+ business websites worldwide**, analyzed in **55 languages**; roughly **3x the coverage of LinkedIn-dependent databases**. It ranks companies by what they actually do on the web, so it reaches niche verticals, local businesses, and non-English markets that other B2B data sources miss.
+DiscoLike is a search engine over **94M+ business websites worldwide**, analyzed in **60 languages**; roughly **3x the coverage of LinkedIn-dependent databases**. It ranks companies by what they actually do on the web, so it reaches niche verticals, local businesses, and non-English markets that other B2B data sources miss.
 
 The `discolike` plugin includes the [core skill](skills/discolike/SKILL.md), job skills for tasks such as target account lists, lookalikes, CRM enrichment, ICP segmentation, and contact discovery, and the `setup` and `feedback` skills. The core skill covers choosing an access mode, opening an account without a browser, and managing search spend. The plugin bundles skill documentation, client configuration, and icons. Shell commands suggested by the skills use the client's normal permission prompt.
 
