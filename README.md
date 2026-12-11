@@ -142,8 +142,8 @@ Results that include contacts (names, emails) are written to local files the age
 
 Contact search (`find-contacts`, `get-contacts-run`) returns business contact details for named people: name, job title, company, and a validated work email address or LinkedIn profile URL.
 
-- **Sources.** Contacts come from two places: open web search for publicly available professional information, and DiscoLike's own contact database. People in either can opt out as described below.
-- **Legal basis.** Under the GDPR and UK GDPR, DiscoLike relies on legitimate interests: operating a B2B contact intelligence service built from publicly available professional information, and providing accurate company and contact matching.
+- **Sources.** Contacts come from two places: open web search for publicly available professional information, and a contact database that DiscoLike compiles and maintains itself. People in either can opt out as described below.
+- **Legal basis.** Under the GDPR and UK GDPR, DiscoLike relies on legitimate interests: operating a B2B contact intelligence service built from publicly available professional information, and providing accurate company and contact matching. Residents of California (CCPA/CPRA) and other US states and regions with their own privacy laws can exercise their rights, including opting out of the sale or sharing of their data, through the channels below.
 - **Opt-out and removal.** Anyone listed can ask for their data to be deleted and removed from results by submitting the [data request form](https://app.termly.io/dsar/fe8dc95b-71e9-4d4c-b816-03d83f370af5) or by emailing [privacy@discolike.com](mailto:privacy@discolike.com). The same channels handle access and correction requests.
 
 ## Related
