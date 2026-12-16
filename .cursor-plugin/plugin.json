@@ -17,7 +17,7 @@
     "sales-intelligence",
     "gtm"
   ],
-  "logo": "assets/discolike-icon.png",
+  "logo": "https://raw.githubusercontent.com/Discolike/discolike-skills/dc0592e6fbe8cd7b29d12d04e5b105317fa1bdce/assets/discolike-icon.png",
   "skills": "skills",
   "mcpServers": ".mcp.json"
 }
