@@ -1,7 +1,7 @@
 ---
 name: setup
 description: DiscoLike setup — connect the agent to DiscoLike. Use when no DiscoLike MCP tools are visible and `discolike` is not on PATH, when `discolike auth status` or `account usage` fails on auth, when the CLI on PATH is older than 0.4.1, or when the user asks to set up, connect, or log in to DiscoLike. Signs in, or opens an account when there is none.
-allowed-tools: Read, AskUserQuestion
+allowed-tools: Read
 ---
 
 # DiscoLike setup

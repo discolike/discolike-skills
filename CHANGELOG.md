@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.5 - 2026-12-16
+
+- Contacts runs also deliver people who fit but whose email did not validate, labelled Unverified. Set `run.include_unvalidated: false` for validated contacts only.
+- `setup` and `feedback` no longer pre-approve `AskUserQuestion`; skills pre-approve only `Read` and `Grep`.
+- Removed `AGENTS.md`, `.claude/CLAUDE.md` and the Cursor rule file, which the Claude plugin directory does not accept. The README has the same instructions to copy into a project.
+
 ## 1.1.4 - 2026-11-19
 
 - Contacts runs can seed lookalikes from up to 20 LinkedIn profile URLs, and can opt in to LinkedIn contacts delivered without an email at 1 record each.

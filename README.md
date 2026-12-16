@@ -9,7 +9,7 @@
 
 <p align="center">
 <b>Official DiscoLike skills for coding agents</b><br>
-The GTM search engine for the business web, one workflow for Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf, Grok, and agents that honor <code>AGENTS.md</code>.
+The GTM search engine for the business web, one workflow for Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf, Grok, and other coding agents.
 </p>
 
 <p align="center">
@@ -65,16 +65,16 @@ npx skills add Discolike/discolike-skills
 
 Clone this repository into the project or install it as a plugin where the client supports plugins. Each adapter starts with the [core skill](skills/discolike/SKILL.md) for shared safeguards and uses its job table to load the matching skill.
 
-| Client         | Included integration                                            | How it activates                                                                                                                          |
-| -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code    | `.claude-plugin/` plus `.claude/CLAUDE.md`                      | Install from the Claude marketplace, or open the repo as a project.                                                                       |
-| Codex          | `.codex-plugin/plugin.json` plus `AGENTS.md`                    | Install the plugin from a marketplace that contains this repo, or open the repo; `AGENTS.md` routes matching work through the core skill. |
-| Cursor         | `.cursor-plugin/plugin.json` plus `.cursor/rules/discolike.mdc` | Install from the Cursor Marketplace, or open or copy the repository rule into a Cursor project.                                           |
-| Gemini CLI     | `gemini-extension.json` plus `GEMINI.md`                        | `gemini extensions install https://github.com/Discolike/discolike-skills`, or open the repo or copy the file into a project.              |
-| GitHub Copilot | `.github/copilot-instructions.md`                               | Open or copy the instruction file into a project.                                                                                         |
-| Windsurf       | `.windsurf/rules/discolike.md`                                  | Open or copy the repository rule into a Windsurf project.                                                                                 |
-| Grok           | `.grok-plugin/plugin.json` plus `AGENTS.md`                     | Install the plugin where supported, or use the included project instruction file.                                                         |
-| Other agents   | `AGENTS.md`                                                     | Use the included project instruction file, or add its two paragraphs to the agent's project instructions.                                 |
+| Client         | Included integration                     | How it activates                                                                                                             |
+| -------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code    | `.claude-plugin/`                        | Install from the Claude marketplace.                                                                                         |
+| Codex          | `.codex-plugin/plugin.json`              | Install the plugin from a marketplace that contains this repo.                                                               |
+| Cursor         | `.cursor-plugin/plugin.json`             | Install from the Cursor Marketplace.                                                                                         |
+| Gemini CLI     | `gemini-extension.json` plus `GEMINI.md` | `gemini extensions install https://github.com/Discolike/discolike-skills`, or open the repo or copy the file into a project. |
+| GitHub Copilot | `.github/copilot-instructions.md`        | Open or copy the instruction file into a project.                                                                            |
+| Windsurf       | `.windsurf/rules/discolike.md`           | Open or copy the repository rule into a Windsurf project.                                                                    |
+| Grok           | `.grok-plugin/plugin.json`               | Install the plugin where supported, or use the project instructions below.                                                   |
+| Other agents   | Project instructions below               | Add them to the agent's project instructions, such as `AGENTS.md`.                                                           |
 
 For a personal global Codex installation, fetch the core skill and the job skills directly:
 
@@ -91,7 +91,11 @@ done
 
 The core `discolike` skill routes each job to the skill beside it under [`skills/`](skills/), so install them together.
 
-If a client does not support rules or skills, give it the contents of `AGENTS.md` as project instructions. The agent can then read the core skill and the relevant job skill for matching tasks.
+If a client does not support plugins or skills, clone this repository into the project and add this to its project instructions, such as `AGENTS.md`. Adjust the path if the clone is in a subfolder.
+
+```markdown
+For a task involving target-account discovery, TAM or prospect lists, company lookalikes, ICP research, company enrichment, domain matching, technographics, decision-maker contacts, or troubleshooting DiscoLike results, read and follow `skills/discolike/SKILL.md` before taking action. Use its job table to load the matching skill.
+```
 
 ## What the plugin bundles
 
