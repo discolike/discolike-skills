@@ -30,8 +30,7 @@ The GTM search engine for the business web, one workflow for Claude Code, Codex,
 ---
 
 <p align="center">
-  <a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4"><img src="assets/demo-poster.jpg" alt="Watch the 35-second DiscoLike demo" width="720"></a><br>
-  <sub><a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4">▶ Watch the 35-second demo</a></sub>
+  <a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4">▶ Watch the 35-second demo</a>
 </p>
 
 DiscoLike is a search engine over **94M+ business websites worldwide**, analyzed in **60 languages**; roughly **3x the coverage of LinkedIn-dependent databases**. It ranks companies by what they actually do on the web, so it reaches niche verticals, local businesses, and non-English markets that other B2B data sources miss.
