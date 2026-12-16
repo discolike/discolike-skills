@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.6 - 2026-12-16
+
+- The core, billing and troubleshooting skills and the README now match `find-validated-contacts`: unverified contacts are delivered by default, and the 1 record per company charge includes supplied company lists.
+- `.mcp.json` keeps only the server's type and URL.
+
 ## 1.1.5 - 2026-12-16
 
 - Contacts runs also deliver people who fit but whose email did not validate, labelled Unverified. Set `run.include_unvalidated: false` for validated contacts only.

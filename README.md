@@ -117,22 +117,22 @@ For a task involving target-account discovery, TAM or prospect lists, company lo
 
 The contacts skill uses MCP. Other job skills include CLI and SDK examples where available.
 
-| Skill                                                                          | What the agent does                                                                           |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| [`discover-lookalike-companies`](skills/discover-lookalike-companies/SKILL.md) | Size the target set, discover companies, and build nonoverlapping rounds                      |
-| [`find-validated-contacts`](skills/find-validated-contacts/SKILL.md)           | Deliver Validated and Validated (catch-all resolved) contacts with validated work emails      |
-| [`enrich-crm`](skills/enrich-crm/SKILL.md)                                     | Append firmographics, tech stack, growth, and scores to a domain list                         |
-| [`match-company-domains`](skills/match-company-domains/SKILL.md)               | Resolve company names to domains, individually or in bulk                                     |
-| [`segment-customers`](skills/segment-customers/SKILL.md)                       | Cluster existing customers, describe each cluster, and run lookalikes per cluster             |
-| [`map-tam`](skills/map-tam/SKILL.md)                                           | Grow a list to a target size with exclusion-list paging                                       |
-| [`build-icp-from-website`](skills/build-icp-from-website/SKILL.md)             | Derive a target profile from one URL and search on it                                         |
-| [`target-by-tech-and-signals`](skills/target-by-tech-and-signals/SKILL.md)     | Find companies by vendor, tech stack, or signals such as hiring SDRs or having a pricing page |
-| [`score-account-list`](skills/score-account-list/SKILL.md)                     | Rank or filter an existing account list                                                       |
-| [`fix-bad-results`](skills/fix-bad-results/SKILL.md)                           | Diagnose noisy results, unexpected counts, and contact delivery issues                        |
-| [`check-icp-fit`](skills/check-icp-fit/SKILL.md)                               | Validate companies against an ICP and pass the positive domains to contact search             |
-| [`explain-usage-and-billing`](skills/explain-usage-and-billing/SKILL.md)       | Explain usage, credit balances, cycle timing, and costs                                       |
-| [`clean-crm`](skills/clean-crm/SKILL.md)                                       | Audit operating status, suppress or import existing records, and fill missing websites        |
-| [`map-corporate-family`](skills/map-corporate-family/SKILL.md)                 | Find parent and child domains, shared contact details, and redirects                          |
+| Skill                                                                          | What the agent does                                                                              |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| [`discover-lookalike-companies`](skills/discover-lookalike-companies/SKILL.md) | Size the target set, discover companies, and build nonoverlapping rounds                         |
+| [`find-validated-contacts`](skills/find-validated-contacts/SKILL.md)           | Deliver contacts with validated work emails, plus labelled unverified contacts unless turned off |
+| [`enrich-crm`](skills/enrich-crm/SKILL.md)                                     | Append firmographics, tech stack, growth, and scores to a domain list                            |
+| [`match-company-domains`](skills/match-company-domains/SKILL.md)               | Resolve company names to domains, individually or in bulk                                        |
+| [`segment-customers`](skills/segment-customers/SKILL.md)                       | Cluster existing customers, describe each cluster, and run lookalikes per cluster                |
+| [`map-tam`](skills/map-tam/SKILL.md)                                           | Grow a list to a target size with exclusion-list paging                                          |
+| [`build-icp-from-website`](skills/build-icp-from-website/SKILL.md)             | Derive a target profile from one URL and search on it                                            |
+| [`target-by-tech-and-signals`](skills/target-by-tech-and-signals/SKILL.md)     | Find companies by vendor, tech stack, or signals such as hiring SDRs or having a pricing page    |
+| [`score-account-list`](skills/score-account-list/SKILL.md)                     | Rank or filter an existing account list                                                          |
+| [`fix-bad-results`](skills/fix-bad-results/SKILL.md)                           | Diagnose noisy results, unexpected counts, and contact delivery issues                           |
+| [`check-icp-fit`](skills/check-icp-fit/SKILL.md)                               | Validate companies against an ICP and pass the positive domains to contact search                |
+| [`explain-usage-and-billing`](skills/explain-usage-and-billing/SKILL.md)       | Explain usage, credit balances, cycle timing, and costs                                          |
+| [`clean-crm`](skills/clean-crm/SKILL.md)                                       | Audit operating status, suppress or import existing records, and fill missing websites           |
+| [`map-corporate-family`](skills/map-corporate-family/SKILL.md)                 | Find parent and child domains, shared contact details, and redirects                             |
 
 ## Data and privacy
 
@@ -148,7 +148,7 @@ Results that include contacts (names, emails) are written to local files the age
 
 ### Contact data: sources, legal basis, and removal
 
-Contact search (`find-contacts`, `get-contacts-run`) returns business contact details for named people: name, job title, company, and a validated work email address or LinkedIn profile URL.
+Contact search (`find-contacts`, `get-contacts-run`) returns business contact details for named people: name, job title, company, and a work email address or LinkedIn profile URL where available. Each contact's status says whether its email was validated; unverified contacts may carry an unchecked email or none.
 
 - **Sources.** Contacts come from two places: open web search for publicly available professional information, and a contact database that DiscoLike compiles and maintains itself. People in either can opt out as described below.
 - **Legal basis.** Under the GDPR and UK GDPR, DiscoLike relies on legitimate interests: operating a B2B contact intelligence service built from publicly available professional information, and providing accurate company and contact matching. Residents of California (CCPA/CPRA) and other US states and regions with their own privacy laws can exercise their rights, including opting out of the sale or sharing of their data, through the channels below.
