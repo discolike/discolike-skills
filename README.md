@@ -30,12 +30,13 @@ The GTM search engine for the business web, one workflow for Claude Code, Codex,
 ---
 
 <p align="center">
-  <a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4">▶ Watch the 35-second demo</a>
+  <a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4"><img src="assets/demo-poster.jpg" alt="Watch the 35-second DiscoLike demo" width="720"></a><br>
+  <sub><a href="https://data.discolike.com/media/demo/discolike-demo-2026-11-12.mp4">▶ Watch the 35-second demo</a></sub>
 </p>
 
 DiscoLike is a search engine over **94M+ business websites worldwide**, analyzed in **60 languages**; roughly **3x the coverage of LinkedIn-dependent databases**. It ranks companies by what they actually do on the web, so it reaches niche verticals, local businesses, and non-English markets that other B2B data sources miss.
 
-The `discolike` plugin includes the [core skill](skills/discolike/SKILL.md), job skills for tasks such as target account lists, lookalikes, CRM enrichment, ICP segmentation, and contact discovery, and the `setup` and `feedback` skills. The core skill covers choosing an access mode, opening an account without a browser, and managing search spend. The plugin bundles skill documentation and client configuration. Shell commands suggested by the skills use the client's normal permission prompt.
+The `discolike` plugin includes the [core skill](skills/discolike/SKILL.md), job skills for tasks such as target account lists, lookalikes, CRM enrichment, ICP segmentation, and contact discovery, and the `setup` and `feedback` skills. The core skill covers choosing an access mode, opening an account without a browser, and managing search spend. The plugin bundles skill documentation, client configuration, and icons. Shell commands suggested by the skills use the client's normal permission prompt.
 
 > **If you're a coding agent:** read the [core skill](skills/discolike/SKILL.md) first and load the skill for the job you need. The fastest integration is the hosted MCP server at `https://api.discolike.com/v1/mcp` (streamable-http, OAuth). For scripting use `pip install discolike`; for the terminal use `pip install discolike-cli` or `uvx --from discolike-cli discolike`. No account yet? `POST https://api.discolike.com/v1/public/signup` opens one from an email and name; the owner confirms by email. Machine-readable API index: `https://docs.discolike.com/llms.txt`.
 
