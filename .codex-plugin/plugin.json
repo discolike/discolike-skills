@@ -39,6 +39,8 @@
       "Enrich this account list with company data and technology stack.",
       "Find VP Sales contacts at these companies."
     ],
-    "brandColor": "#3367F1"
+    "brandColor": "#3367F1",
+    "composerIcon": "./assets/discolike-icon.png",
+    "logo": "./assets/discolike-icon.png"
   }
 }
