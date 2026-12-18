@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.7 - 2026-12-18
+
+- Skills no longer state API defaults or limits, such as the match confidence cutoff or contacts run sizes; the tool descriptions carry them, so the skills stay right when a default changes. Company matching now leaves out weak guesses by default.
+- Removed the `consensus` setting from troubleshooting; the API ignores it.
+
 ## 1.1.6 - 2026-12-16
 
 - The core, billing and troubleshooting skills and the README now match `find-validated-contacts`: unverified contacts are delivered by default, and the 1 record per company charge includes supplied company lists.
