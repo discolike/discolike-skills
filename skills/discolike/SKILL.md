@@ -1,6 +1,6 @@
 ---
 name: discolike
-description: Use when the task involves finding companies, building a target account or TAM list, lookalikes of existing customers, ICP research, company enrichment (firmographics, tech stack, growth), or finding decision-maker contacts at companies. Also use when the user mentions DiscoLike, "companies like X", "find businesses that", prospect lists, or B2B data. Covers MCP server, CLI, Python SDK, and creating the account from the agent, and routes each job to its own skill.
+description: Use when the task involves finding companies, building a target account or TAM list, lookalikes of existing customers, ICP research, company enrichment (firmographics, tech stack, growth), or finding decision-maker contacts at companies. Also use when the user mentions DiscoLike, "companies like X", "find businesses that", prospect lists, or B2B data. Covers MCP server, CLI, and Python SDK, and routes each job to its own skill.
 allowed-tools: Read, Grep
 ---
 
@@ -44,25 +44,14 @@ A question that no filter or signal answers ("do they sell to hospitals?", "esti
 
 ## Pick the access mode
 
-1. **MCP server** if the client supports remote MCP (Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf). URL `https://api.discolike.com/v1/mcp`, OAuth 2.1, no key to manage. Tools appear in the client after one browser authorization. Install snippets: https://discolike.com/mcp.md
-2. **CLI** when shelling out. Ask the user to install it (`pip install discolike-cli`, 0.4.1 or later); do not install packages yourself. The `setup` skill walks through it. Sign in with `discolike auth login` (browser OAuth). With an API key, the user sets `DISCOLIKE_API_KEY` in their own shell or runs `discolike auth login --api-key` themselves; never ask for the key in chat. Always pass `--format json`. `discolike --help` prints the output contract and exit codes.
-3. **Python SDK** when writing a script. The user adds the `discolike` package to their project; `Discolike()` reads `DISCOLIKE_API_KEY`. Reference: https://docs.discolike.com/sdk/reference/
-4. **REST** as last resort: `GET https://api.discolike.com/v1/discover`, header `X-API-Key`. OpenAPI at https://api.discolike.com/v1/openapi.json. Auth summary: https://discolike.com/auth.md
+1. **MCP server** if the client supports remote MCP. This plugin already includes it: the user signs in to DiscoLike in the browser once and the tools appear.
+2. **CLI** when shelling out and the user already has `discolike` 0.4.1 or later. Always pass `--format json`. `discolike --help` prints the output contract and exit codes.
+3. **Python SDK** when writing a script in a project that already uses the `discolike` package. `Discolike()` picks up the credentials the user has configured.
+4. **REST** only for the few operations the job skills name that MCP, CLI, and SDK do not cover.
 
-If neither MCP nor CLI is signed in, run the `setup` skill. Never paste an API key into a config file the user did not ask for.
+Do not install packages, and do not ask for, read, or store credentials. If neither MCP nor CLI is signed in, run the `setup` skill.
 
-## No account yet
-
-Create it without a browser. No credential comes back; the person confirms by email, logs in, picks a plan, and issues the key or authorizes the MCP client. Before either method below, ask the user for any value you do not know, show them the exact email and name, and send only after they say yes.
-
-```
-POST https://api.discolike.com/v1/public/signup
-Content-Type: application/json
-
-{"email": "<work email>", "first_name": "<first>", "last_name": "<last>", "agent": "<your name>"}
-```
-
-CLI equivalent: `discolike signup --email 'jane@acme.com' --first-name 'Jane' --last-name 'Doe'`, every value single-quoted (double quotes for a name with an apostrophe). Relay the `next_step` text from the response. Free-mail and disposable domains are rejected. `409` means the account exists, send the user to log in. Guide: https://docs.discolike.com/guides/agent-signup/
+A user without an account creates one at discolike.com/signup. Do not sign up for them.
 
 ## How to search
 
@@ -121,11 +110,5 @@ companies = client.discover(DiscoverParams(domain=["stripe.com", "adyen.com"], e
 
 ## Related skills
 
-- `setup`: get the CLI installed, sign in, verify the connection.
-- `feedback`: file a bug or product feedback with the DiscoLike team.
-
-## Pointers
-
-- MCP page and install snippets: https://discolike.com/mcp.md
-- API page with examples: https://discolike.com/api.md
-- Everything: https://discolike.com/llms.txt
+- `setup`: sign in and verify the connection.
+- `feedback`: draft a bug report or product feedback for the DiscoLike team.

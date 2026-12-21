@@ -26,12 +26,8 @@ Default to feedback when unsure.
 
 Write the title and body. Strip API keys, emails of third parties, and full result sets; keep one or two example domains. Show the user the draft and ask for a yes with `AskUserQuestion` when available.
 
-## 4. File it
+## 4. Hand it over
 
-Do not file the issue yourself. URL-encode the confirmed title and body into a prefilled link and give it to the user to open and submit:
-
-```
-https://github.com/Discolike/<repo>/issues/new?title=<url-encoded title>&body=<url-encoded body>&labels=<bug|feedback>
-```
+Do not file the issue yourself. Give the user the confirmed title and body to copy, and the repository's issues page, where they submit it: `https://github.com/Discolike/<repo>/issues`.
 
 Once they submit, nothing else is needed. For account or billing matters that should not be public, point the user to support@discolike.com instead.

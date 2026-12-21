@@ -35,9 +35,9 @@ The GTM search engine for the business web, one workflow for Claude Code, Codex,
 
 DiscoLike is a search engine over **94M+ business websites worldwide**, analyzed in **60 languages**; roughly **3x the coverage of LinkedIn-dependent databases**. It ranks companies by what they actually do on the web, so it reaches niche verticals, local businesses, and non-English markets that other B2B data sources miss.
 
-The `discolike` plugin includes the [core skill](skills/discolike/SKILL.md), job skills for tasks such as target account lists, lookalikes, CRM enrichment, ICP segmentation, and contact discovery, and the `setup` and `feedback` skills. The core skill covers choosing an access mode, opening an account without a browser, and managing search spend. The plugin bundles skill documentation and client configuration. Shell commands suggested by the skills use the client's normal permission prompt.
+The `discolike` plugin includes the [core skill](skills/discolike/SKILL.md), job skills for tasks such as target account lists, lookalikes, CRM enrichment, ICP segmentation, and contact discovery, and the `setup` and `feedback` skills. The core skill covers choosing an access mode and managing search spend. The plugin bundles skill documentation and client configuration. Shell commands suggested by the skills use the client's normal permission prompt.
 
-> **If you're a coding agent:** read the [core skill](skills/discolike/SKILL.md) first and load the skill for the job you need. The fastest integration is the hosted MCP server at `https://api.discolike.com/v1/mcp` (streamable-http, OAuth). For scripting use `pip install discolike`; for the terminal use `pip install discolike-cli` or `uvx --from discolike-cli discolike`. No account yet? `POST https://api.discolike.com/v1/public/signup` opens one from an email and name; the owner confirms by email. Machine-readable API index: `https://docs.discolike.com/llms.txt`.
+> **If you're a coding agent:** read the [core skill](skills/discolike/SKILL.md) first and load the skill for the job you need. The plugin includes the hosted MCP server at `https://api.discolike.com/v1/mcp` (streamable-http, OAuth); the user signs in through the browser.
 
 ## Installation
 
@@ -51,14 +51,6 @@ Add the marketplace once, then install the plugin:
 ```
 
 The core skill and relevant job skills activate automatically for tasks such as finding companies, building a target or TAM list, lookalikes, ICP research, company enrichment, or decision-maker contacts.
-
-### Any agent with the `skills` CLI
-
-Works for Codex, Cursor, Gemini CLI, Copilot, Windsurf, OpenCode, and Claude Code alike:
-
-```
-npx skills add Discolike/discolike-skills
-```
 
 ### Codex, Cursor, and other agents
 
@@ -75,20 +67,7 @@ Clone this repository into the project or install it as a plugin where the clien
 | Grok           | `.grok-plugin/plugin.json`               | Install the plugin where supported, or use the project instructions below.                                                   |
 | Other agents   | Project instructions below               | Add them to the agent's project instructions, such as `AGENTS.md`.                                                           |
 
-For a personal global Codex installation, fetch the core skill and the job skills directly:
-
-```bash
-for skill in discolike discover-lookalike-companies find-validated-contacts enrich-crm match-company-domains \
-  segment-customers map-tam build-icp-from-website target-by-tech-and-signals \
-  score-account-list fix-bad-results check-icp-fit explain-usage-and-billing \
-  clean-crm map-corporate-family; do
-  mkdir -p ~/.agents/skills/$skill
-  curl -fsSL https://raw.githubusercontent.com/Discolike/discolike-skills/main/skills/$skill/SKILL.md \
-    -o ~/.agents/skills/$skill/SKILL.md
-done
-```
-
-The core `discolike` skill routes each job to the skill beside it under [`skills/`](skills/), so install them together.
+The core `discolike` skill routes each job to the skill beside it under [`skills/`](skills/), so keep them together.
 
 If a client does not support plugins or skills, clone this repository into the project and add this to its project instructions, such as `AGENTS.md`. Adjust the path if the clone is in a subfolder.
 
@@ -106,8 +85,7 @@ For a task involving target-account discovery, TAM or prospect lists, company lo
 
 ## What the core skill covers
 
-- **Which door to use.** MCP server for clients that support remote MCP, CLI when shelling out, Python SDK when writing a script, REST as a last resort; and when to ask the user before wiring any of them up.
-- **How to open an account from the agent.** One `POST` with an email and name, no browser, no credential returned; the owner confirms by email and picks a plan.
+- **Which door to use.** MCP server for clients that support remote MCP, CLI when shelling out, Python SDK when writing a script, REST as a last resort; the user does every sign-in and install.
 - **How to search.** The three ways to describe a target on one `discover` call; a plain-English `icp_prompt`, up to 10 seed `domain`s for lookalikes, exact `phrase_match` fragments; plus the geo, size, revenue, tech-stack, category, language, and business-model filters, each with a `negate_` twin.
 - **How not to burn credits.** Count first (free), start with a small `max_records`, and page past the 10,000-per-call cap with exclusion lists rather than re-running the same search.
 - **What to do after discovery.** Contacts at matched companies, enrichment of lists you already have, segmenting a customer list into ICP clusters, validating a list against an ICP, and pushing results to HubSpot, Salesforce, or Pipedrive.
@@ -138,11 +116,11 @@ The contacts skill uses MCP. Other job skills include CLI and SDK examples where
 
 The plugin talks to these services, and only these:
 
-| Service                               | When                                                                              | What is sent                                                                              |
-| ------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `api.discolike.com`                   | Every MCP, CLI, SDK, or REST call, and account signup                             | Search filters, domains, uploaded lists, and the email and name given at signup           |
-| GitHub (`github.com`)                 | `feedback` skill: the user opens a prefilled issue link and submits it themselves | The issue title and body the user approved, as a public issue in a `Discolike` repository |
-| `discolike.com`, `docs.discolike.com` | When the agent reads DiscoLike documentation                                      | Page requests; no user data                                                               |
+| Service                               | When                                                                         | What is sent                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `api.discolike.com`                   | Every MCP, CLI, SDK, or REST call                                            | Search filters, domains, and uploaded lists                                               |
+| GitHub (`github.com`)                 | `feedback` skill: the user copies the draft and submits the issue themselves | The issue title and body the user approved, as a public issue in a `Discolike` repository |
+| `discolike.com`, `docs.discolike.com` | When the user opens the signup page or documentation                         | Page requests; the plugin sends no data                                                   |
 
 Results that include contacts (names, emails) are written to local files the agent creates, and saved queries and exclusion lists are stored in the user's DiscoLike account. See the [privacy policy](https://discolike.com/privacy-policy/) for retention.
 
@@ -159,7 +137,6 @@ Contact search (`find-contacts`, `get-contacts-run`) returns business contact de
 - **MCP server**: [discolike.com/mcp](https://discolike.com/mcp/); hosted, OAuth 2.1, install snippets for every major client
 - **Python SDK and CLI**: [github.com/Discolike/discolike-python](https://github.com/Discolike/discolike-python)
 - **API documentation**: [docs.discolike.com](https://docs.discolike.com)
-- **Agent signup guide**: [docs.discolike.com/guides/agent-signup](https://docs.discolike.com/guides/agent-signup/)
 
 ## Support & contact
 
