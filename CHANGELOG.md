@@ -6,6 +6,7 @@
 - Skills no longer point agents to instruction files on the web.
 - `feedback` gives the user the text to submit instead of a prefilled link.
 - Removed `privacyPolicyUrl` from the Claude manifest. The README still links the privacy policy.
+- The plugin bundles its square icon again, at `.claude-plugin/icon.png`.
 
 ## 1.1.7 - 2026-12-18
 
