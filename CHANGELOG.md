@@ -5,7 +5,6 @@
 - Skills no longer create accounts, give package install commands, or handle API keys. Users sign up on the website and sign in through the browser.
 - Skills no longer point agents to instruction files on the web.
 - `feedback` gives the user the text to submit instead of a prefilled link.
-- The plugin includes its square icon again.
 
 ## 1.1.7 - 2026-12-18
 
