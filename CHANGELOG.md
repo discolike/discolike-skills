@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.8 - 2026-12-21
+
+- Skills no longer create accounts, give package install commands, or handle API keys. Users sign up on the website and sign in through the browser.
+- Skills no longer point agents to instruction files on the web.
+- `feedback` gives the user the text to submit instead of a prefilled link.
+- Removed `privacyPolicyUrl` from the Claude manifest. The README still links the privacy policy.
+- The plugin bundles its square icon again, at `.claude-plugin/icon.png`.
+
 ## 1.1.7 - 2026-12-18
 
 - Skills no longer state API defaults or limits, such as the match confidence cutoff or contacts run sizes; the tool descriptions carry them, so the skills stay right when a default changes. Company matching now leaves out weak guesses by default.

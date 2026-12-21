@@ -2,7 +2,7 @@
   "name": "discolike",
   "displayName": "DiscoLike",
   "description": "Company search for agents: find target accounts, firmographics, technographics, and contacts across 94M+ business websites via the DiscoLike MCP server, CLI, or Python SDK.",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "author": {
     "name": "DiscoLike",
     "email": "support@discolike.com",
@@ -11,7 +11,6 @@
   "homepage": "https://discolike.com/mcp/",
   "documentationUrl": "https://docs.discolike.com",
   "supportUrl": "https://github.com/Discolike/discolike-skills/issues",
-  "privacyPolicyUrl": "https://discolike.com/privacy-policy/",
   "termsOfServiceUrl": "https://discolike.com/terms-of-service/",
   "repository": "https://github.com/Discolike/discolike-skills",
   "license": "MIT",
